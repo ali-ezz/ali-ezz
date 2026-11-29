@@ -1,0 +1,52 @@
+{
+ "date": "2026-11-29",
+ "contributions": 845,
+ "commits": 801,
+ "loc": 179463,
+ "languages": [
+  "Python",
+  "HTML",
+  "JavaScript",
+  "TypeScript",
+  "CSS",
+  "Shell",
+  "Java",
+  "C",
+  "SCSS"
+ ],
+ "skills": [
+  "scikit-learn",
+  "TensorFlow",
+  "PyTorch",
+  "Computer vision",
+  "OpenCV",
+  "MediaPipe",
+  "YOLO",
+  "Transformers",
+  "OpenAI API",
+  "LangGraph",
+  "AI agents",
+  "Ollama",
+  "RAG",
+  "Matplotlib",
+  "Streamlit",
+  "Power BI",
+  "Plotly",
+  "pandas",
+  "NumPy",
+  "PostgreSQL",
+  "ChromaDB",
+  "Qdrant",
+  "Redis",
+  "FastAPI",
+  "Prometheus",
+  "Grafana",
+  "Docker",
+  "Three.js",
+  "React"
+ ],
+ "quote": {
+  "text": "A little learning is a dangerous thing.",
+  "author": "Alexander Pope"
+ }
+}

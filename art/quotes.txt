@@ -1,0 +1,62 @@
+# One quote per line: text | author | source (the source is not painted).
+# One is picked per day, by date. All are public domain.
+Well begun is half done. | Aristotle | Politics 5, quoting a proverb
+All men by nature desire to know. | Aristotle | Metaphysics 980a
+Philosophy begins in wonder. | Plato | Theaetetus 155d
+The unexamined life is not worth living | Socrates | Plato, Apology 38a
+Life is short, and Art long. | Hippocrates | Aphorisms 1.1
+Work is no disgrace. | Hesiod | Works and Days 311
+While we teach, we learn. | Seneca | Letters 7.8
+While we are postponing, life speeds by. | Seneca | Letters 1.2
+No thing great is created suddenly. | Epictetus | Discourses 1.15
+Labor conquers all things. | Virgil | Georgics 1.145
+Dare to be wise. | Horace | Epistles 1.2.40
+Dripping water hollows out a stone. | Ovid | Letters from Pontus 4.10
+Be patient and tough. | Ovid | Amores 3.11
+Make haste slowly. | Augustus | Suetonius, Augustus 25
+Practice is the best of all instructors. | Publilius Syrus | Sententiae
+Experience is the teacher of all things. | Julius Caesar | Civil War 2.8
+No day without a line. | Apelles | Pliny, Natural History 35
+Learning without thought is labor lost. | Confucius | Analects 2.15
+To go beyond is as wrong as to fall short. | Confucius | Analects 11.15
+The life so short, the craft so long. | Chaucer | Parliament of Fowls
+What do I know? | Montaigne | Essays 2.12
+Diligence is the mother of good fortune. | Cervantes | Don Quixote 2.43
+Knowledge itself is power. | Francis Bacon | Sacred Meditations, 1597
+Reading maketh a full man. | Francis Bacon | Of Studies
+Action is eloquence. | Shakespeare | Coriolanus 3.2
+Strong reasons make strong actions. | Shakespeare | King John 3.4
+How poor are they that have not patience! | Shakespeare | Othello 2.3
+Patience and time do more than force. | La Fontaine | Fables 2.11
+By the work one knows the workman. | La Fontaine | Fables 1.21
+A little learning is a dangerous thing. | Alexander Pope | Essay on Criticism
+Time and tide wait for no man. | Proverb |
+The best is the enemy of the good. | Voltaire | La Begueule
+Let us cultivate our garden. | Voltaire | Candide
+Diligence is the mother of good luck. | Ben Franklin | Poor Richard, 1736
+Well done is better than well said. | Ben Franklin | Poor Richard, 1737
+There are no gains, without pains. | Ben Franklin | Poor Richard, 1745
+Lost time is never found again. | Ben Franklin | Poor Richard, 1748
+Little strokes fell great oaks. | Ben Franklin | Poor Richard, 1750
+Learning is not attained by chance. | Abigail Adams | Letter to J. Q. Adams, 1780
+Absence of occupation is not rest. | William Cowper | Retirement
+The busy bee has no time for sorrow. | William Blake | Proverbs of Hell
+Blessed is he who has found his work. | Thomas Carlyle | Past and Present
+Do the thing and you shall have the power. | Emerson | Compensation
+Hitch your wagon to a star. | Emerson | Society and Solitude
+Our life is frittered away by detail. | Thoreau | Walden
+Simplify, simplify. | Thoreau | Walden
+Learn to labor and to wait. | Longfellow | A Psalm of Life
+A man's reach should exceed his grasp. | Robert Browning | Andrea del Sarto
+Chance favors the prepared mind. | Louis Pasteur | Lecture at Lille, 1854
+To strive, to seek, to find. | Tennyson | Ulysses
+Knowledge comes, but wisdom lingers. | Tennyson | Locksley Hall
+Practice makes perfect. | Proverb |
+Many hands make light work. | Proverb |
+Rome was not built in a day. | Proverb |
+Measure twice, cut once. | Proverb |
+A stitch in time saves nine. | Proverb |
+Haste makes waste. | Proverb |
+Look before you leap. | Proverb |
+Live and learn. | Proverb |
+Better late than never. | Proverb |
