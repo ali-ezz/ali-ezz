@@ -1,0 +1,82 @@
+name: readme art
+
+on:
+  schedule:
+    - cron: "23 1 * * *"        # every day at 01:23 UTC (GitHub may start it a little later)
+  workflow_dispatch:
+
+permissions: {}                 # each job asks for exactly what it needs
+
+concurrency:
+  group: readme-art
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: install tools
+        run: |
+          go install github.com/boyter/scc/v4@v4.1.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          pip install -r art/requirements.txt
+      - name: collect
+        env:
+          GH_TOKEN: ${{ github.token }}      # public data only, no personal token needed
+        run: python art/collect.py
+      - name: draw
+        run: python art/build.py --out art/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gifs
+          path: art/out/*.gif
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gifs
+          path: gifs
+      - name: replace the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          art/publish.sh gifs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+
+  keep-alive:
+    # GitHub switches scheduled workflows off after 60 days without activity
+    # in a public repository; enabling the workflow again restarts that clock.
+    if: always()
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/readme-art.yml/enable"
