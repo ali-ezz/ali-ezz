@@ -44,7 +44,7 @@ MAX_FILE = 2_000_000            # larger files are data or build output
 IMPORT_LINES, IMPORT_FILES = 200_000, 2000
 CODE_FILE = re.compile(r"\.(jsx?|mjs|cjs|tsx?|py|html?|css|less|s[ac]ss|vue|svelte|java|kt|swift|dart|go|rs|rb|php|"
                        r"c|h|cc|cpp|hpp|cs|m|mm|sh|lua|scala|sql)$", re.I)
-BUDGET = int(os.environ.get("COLLECT_MINUTES") or 35) * 60
+BUDGET = int(os.environ.get("COLLECT_MINUTES") or 22) * 60
 # names the owner commits under (already public); e-mail addresses are looked up
 # while running and are never stored or printed
 NAMES = {"ali-ezz", "ali ezz", "aliezz", "ali alyan", "ali ezz alyan"}
@@ -64,6 +64,19 @@ def why(error):
     """A failure in words that cannot contain a name, address or token."""
     if isinstance(error, urllib.error.HTTPError):
         return "HTTP %d" % error.code
+    if isinstance(error, subprocess.CalledProcessError):
+        text = (error.stderr or b"").decode("utf-8", "replace").lower() if isinstance(error.stderr, bytes) else ""
+        code = re.search(r"returned error: (\d{3})|http (\d{3})", text)
+        if code:
+            return "git HTTP %s" % (code.group(1) or code.group(2))
+        for sign, words in (("authentication failed", "git sign-in refused"),
+                            ("not allowed to download", "git download not allowed"),
+                            ("repository not found", "git repository not found"),
+                            ("rate limit", "git rate limit"), ("could not resolve", "network"),
+                            ("early eof", "connection cut"), ("rpc failed", "connection cut")):
+            if sign in text:
+                return words
+        return "git exit %d" % error.returncode
     return type(error).__name__
 
 
@@ -261,8 +274,17 @@ class Repo:
                               timeout=min(left, 900)).stdout
 
     def clone(self, dest, filter_, *options):
-        self.git("clone", "--quiet", "--bare", "--no-tags", "--filter=" + filter_, *options,
-                 self.info["url"], str(dest), cwd=dest.parent)
+        for attempt in range(4):
+            try:
+                self.git("clone", "--quiet", "--bare", "--no-tags", "--filter=" + filter_, *options,
+                         self.info["url"], str(dest), cwd=dest.parent)
+                return
+            except subprocess.CalledProcessError as e:
+                # busy or rate limited servers: wait and try again
+                again = re.search(r"HTTP (429|5\d\d)|rate limit|connection cut|network", why(e))
+                if not again or attempt == 3:
+                    raise
+                time.sleep(min(20 * (attempt + 1), max(0, self.deadline - time.monotonic())))
 
     def commits(self):
         """[(sha, is merge, e-mail, name, (time, message), on the default branch)] of all branches."""
@@ -522,6 +544,7 @@ def gather(login, public_token, rules):
         group = info["host"] if info["host"] == "gitlab" else "github " + (
             "private" if info["private"] else "public own" if info["mine"] else "public others")
         s = summary[group]
+        rec["group"] = group
         s["repos"] += 1
         s["with_owner_commits"] += bool(rec["keys"])
         s["failed"] += "failed" in rec
@@ -550,7 +573,9 @@ def gather(login, public_token, rules):
 
     for group, s in sorted(summary.items()):
         if s["failed"]:
-            warn("%s: %d of %d repositories could not be read" % (group, s["failed"], s["repos"]))
+            reasons = collections.Counter(r["failed"] for r in records if "failed" in r and r["group"] == group)
+            warn("%s: %d of %d repositories could not be read (%s)" % (
+                group, s["failed"], s["repos"], ", ".join("%s: %d" % x for x in reasons.most_common())))
     own = summary.get("github public own", {"repos": 0, "failed": 0})
     if own["failed"] * 4 > own["repos"]:
         raise SystemExit("Too many public repositories failed, keeping the old picture.")
