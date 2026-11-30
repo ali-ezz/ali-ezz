@@ -36,7 +36,7 @@ jobs:
       - name: collect
         env:
           GH_TOKEN: ${{ github.token }}      # public data
-          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}   # optional: private and organization repositories
+          GH_STATS_TOKEN: ${{ secrets.README_STATS }}     # optional: private and organization repositories
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}       # optional: gitlab.com
         run: python art/collect.py
       - name: draw

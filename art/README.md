@@ -26,7 +26,7 @@ Locally (needs git and [scc](https://github.com/boyter/scc) 4.1.0):
 Only the owner's own work, and only totals leave the collector (`sources.py`).
 
 - Sources: public GitHub always. Private and organization repositories with the
-  secret `GH_STATS_TOKEN`, gitlab.com with the secret `GITLAB_TOKEN`. A missing or
+  secret `README_STATS`, gitlab.com with the secret `GITLAB_TOKEN`. A missing or
   failing one is skipped with a warning.
 - Commits: the owner's commits on every branch; the same author time and message
   counts once (a squash merge whose branch still exists counts as one more).

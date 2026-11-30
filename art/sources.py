@@ -513,7 +513,7 @@ def gather(login, public_token, rules):
     deadline = time.monotonic() + BUDGET
     stats = (os.environ.get("GH_STATS_TOKEN") or "").replace(",", " ").split()
     if not stats:
-        warn("GH_STATS_TOKEN is not set: private and organization repositories are not counted")
+        warn("The README_STATS secret (GH_STATS_TOKEN) is not set: private and organization repositories are not counted")
     contributions, commits, repos, emails, tokens = github_source(login, public_token, stats)
     gitlab_token = (os.environ.get("GITLAB_TOKEN") or "").strip()
     work, gitlab_ok = 0, False
